@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporal API Browser Test</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 20px auto; padding: 0 20px; background: #f4f7f6; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .status { font-weight: bold; padding: 5px 10px; border-radius: 4px; display: inline-block; }
+        .supported { background: #d4edda; color: #155724; }
+        .not-supported { background: #f8d7da; color: #721c24; }
+        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; }
+        .ua { font-size: 0.8em; color: #666; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>Temporal API 動作検証</h1>
+    <p class="ua" id="ua-string"></p>
+
+    <div class="card">
+        <h2>1. サポート状況</h2>
+        <div id="support-status">判定中...</div>
+    </div>
+
+    <div class="card">
+        <h2>2. 実行テスト</h2>
+        <p>以下のコードを実行した結果を表示します：</p>
+        <pre><code>const now = Temporal.Now.zonedDateTimeISO();
+const nextWeek = now.add({ weeks: 1 });
+console.log(nextWeek.toString());</code></pre>
+        <button onclick="runTest()">テストを実行</button>
+        <div id="test-result" style="margin-top: 15px;"></div>
+    </div>
+
+    <script>
+        // ユーザーエージェントを表示
+        document.getElementById('ua-string').textContent = "Browser: " + navigator.userAgent;
+
+        // サポート状況の判定
+        const statusEl = document.getElementById('support-status');
+        const isSupported = typeof Temporal !== 'undefined';
+
+        if (isSupported) {
+            statusEl.innerHTML = '<span class="status supported">✅ 対応しています</span>';
+        } else {
+            statusEl.innerHTML = '<span class="status not-supported">❌ 未対応（ReferenceError が発生します）</span>';
+        }
+
+        function runTest() {
+            const resultEl = document.getElementById('test-result');
+            resultEl.innerHTML = "実行中...";
+
+            setTimeout(() => {
+                try {
+                    // 1. 現在時刻（タイムゾーン付き）
+                    const now = Temporal.Now.zonedDateTimeISO();
+                    // 2. 1週間加算
+                    const nextWeek = now.add({ weeks: 1 });
+                    
+                    resultEl.innerHTML = `
+                        <p style="color: green;"><strong>成功!</strong></p>
+                        <pre>現在: ${now.toString()}\n1週間後: ${nextWeek.toString()}</pre>
+                    `;
+                } catch (e) {
+                    resultEl.innerHTML = `
+                        <p style="color: red;"><strong>エラー発生:</strong></p>
+                        <pre>${e.name}: ${e.message}</pre>
+                        <p><small>※Safariや古いブラウザでは「Temporal is not defined」となります。</small></p>
+                    `;
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>

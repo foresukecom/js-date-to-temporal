@@ -1,0 +1,30 @@
+{
+  "name": "date-vs-temporal",
+  "version": "1.0.0",
+  "description": "従来のJavaScript DateとTemporal APIの徹底比較サンプル集",
+  "type": "module",
+  "scripts": {
+    "01": "node examples/01-now.js",
+    "02": "node examples/02-plain-date.js",
+    "03": "node examples/03-plain-time.js",
+    "04": "node examples/04-plain-datetime.js",
+    "05": "node examples/05-zoned-datetime.js",
+    "06": "node examples/06-duration.js",
+    "07": "node examples/07-instant.js",
+    "08": "node examples/08-practical-examples.js",
+    "09": "node examples/09-comparison-with-date.js",
+    "compare": "npm run 09",
+    "all": "npm run 01 && npm run 02 && npm run 03 && npm run 04 && npm run 05 && npm run 06 && npm run 07 && npm run 08 && npm run 09"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.4.4"
+  },
+  "keywords": [
+    "temporal",
+    "date",
+    "time",
+    "datetime"
+  ],
+  "author": "",
+  "license": "MIT"
+}
