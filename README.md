@@ -37,6 +37,19 @@ import { Temporal } from '@js-temporal/polyfill';
 
 詳細は「[技術情報](#-技術情報)」セクションを参照してください。
 
+## 🛠️ 開発環境
+
+Node.js は Nix（`flake.nix`）で用意します。ホストに直接インストールする必要はありません。
+
+前提: [Nix](https://determinate.systems/nix-installer/) と [direnv](https://direnv.net/) がホストに入っていること。
+
+```bash
+direnv allow   # 初回のみ。以降はディレクトリに入るだけで環境が有効になる
+# direnv を使わない場合は nix develop
+```
+
+VS Code では拡張機能 `mkhl.direnv` を入れると、エディタからも同じ環境が使えます。
+
 ## 🚀 クイックスタート
 
 ```bash
